@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "status": "app-store-destinations-pending-record",
+  "app_scheme": "skysignal",
+  "app_store": {
+    "primary_url": null,
+    "custom_product_page_urls": {
+      "compatibility": null,
+      "moon-ritual": null,
+      "real-sky-iss": null
+    },
+    "pending_message": "The App Store destination is not available yet because the Sky Signal App Store record and approved Custom Product Page URL do not exist."
+  },
+  "route_groups": [
+    {
+      "id": "compatibility",
+      "pattern": "^explore/compatibility$",
+      "sample_tokens": [
+        "explore/compatibility"
+      ],
+      "title": "Open Cosmic Chemistry",
+      "detail": "Continue to the private compatibility experience. No profile identifier or birth detail is carried by this link.",
+      "cpp_id": "compatibility"
+    },
+    {
+      "id": "moon-ritual",
+      "pattern": "^today/signal(?:/[0-9]{4}-[0-9]{2}-[0-9]{2})?$",
+      "validator": "optional-valid-local-date",
+      "sample_tokens": [
+        "today/signal",
+        "today/signal/2026-08-25"
+      ],
+      "title": "Open Your Daily Signal",
+      "detail": "Continue to the Daily Signal and Moon ritual. The optional date is a public calendar key, not a birth date.",
+      "cpp_id": "moon-ritual"
+    },
+    {
+      "id": "real-sky-iss",
+      "pattern": "^(?:tab/sky|sky/orbit)$",
+      "sample_tokens": [
+        "tab/sky",
+        "sky/orbit"
+      ],
+      "title": "Open the Real Sky",
+      "detail": "Continue to calculated Tonight or verified ISS depth. Live network values remain visibly unavailable when they cannot refresh.",
+      "cpp_id": "real-sky-iss"
+    },
+    {
+      "id": "primary-chart",
+      "pattern": "^chart$",
+      "sample_tokens": [
+        "chart"
+      ],
+      "title": "Open Your Chart",
+      "detail": "Continue to the chart experience without a profile identifier or private birth input in the link.",
+      "cpp_id": "primary"
+    }
+  ],
+  "privacy": {
+    "maximum_token_utf8_bytes": 160,
+    "allowed_token_characters": "lowercase ASCII letters, digits, slash, hyphen, period, underscore, and tilde",
+    "forbidden_content": [
+      "profile UUID",
+      "name",
+      "birth date or time",
+      "birthplace",
+      "coordinates",
+      "journal or compatibility content"
+    ],
+    "analytics": "none"
+  },
+  "universal_links": {
+    "status": "not-configured-do-not-claim",
+    "required_before_claiming": [
+      "Associated Domains entitlement for the production support domain",
+      "HTTPS apple-app-site-association file with the released Team ID and bundle ID",
+      "App handling for the HTTPS route",
+      "Device validation on the released build"
+    ]
+  }
+}
